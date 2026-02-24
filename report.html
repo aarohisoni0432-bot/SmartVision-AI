@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartVision AI - Technical Report</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f5f7fb;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+section {
+    width: 85%;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #2c5364;
+    border-left: 6px solid #2c5364;
+    padding-left: 10px;
+}
+
+.code {
+    background: #1e1e1e;
+    color: #00ff99;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    background: #2c5364;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 13px;
+}
+
+footer {
+    background: #0f2027;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartVision AI</h1>
+    <p>CNN Image Classification & YOLOv8 Object Detection</p>
+    <p><strong>Author:</strong> Aarohi Soni</p>
+</header>
+
+<section>
+<h2>1. Problem Statement</h2>
+<p>
+Develop an end-to-end Computer Vision system capable of performing both
+image classification and multi-object detection using Deep Learning.
+The system must allow user image uploads and generate predictions
+in real time through a web interface.
+</p>
+</section>
+
+<section>
+<h2>2. Dataset</h2>
+<p>
+COCO dataset subset containing 25 object classes and approximately 2500 balanced images.
+Used for both classification and detection training.
+</p>
+</section>
+
+<section>
+<h2>3. Models Used</h2>
+
+<span class="badge">VGG16</span>
+<span class="badge">ResNet50</span>
+<span class="badge">MobileNetV2</span>
+<span class="badge">EfficientNetB0</span>
+<span class="badge">YOLOv8</span>
+
+<p><strong>Why EfficientNet?</strong><br>
+EfficientNet achieved the highest validation accuracy with optimized
+parameter efficiency and better generalization performance.
+</p>
+</section>
+
+<section>
+<h2>4. Classification Implementation</h2>
+
+<div class="code">
+from tensorflow.keras.applications import EfficientNetB0  
+model = EfficientNetB0(weights='imagenet', include_top=True)
+
+img = preprocess_input(image)
+predictions = model.predict(img)
+</div>
+
+<p>
+Transfer learning was used with pretrained CNN architectures.
+Images were resized to 224x224 and normalized before prediction.
+</p>
+</section>
+
+<section>
+<h2>5. YOLOv8 Object Detection</h2>
+
+<div class="code">
+from ultralytics import YOLO
+
+model = YOLO("best.pt")
+results = model(image)
+results.show()
+</div>
+
+<p>
+YOLOv8 detects multiple objects simultaneously and provides bounding boxes
+with confidence scores.
+A confidence slider was added in Streamlit for user control.
+</p>
+</section>
+
+<section>
+<h2>6. Streamlit Application</h2>
+
+<div class="code">
+import streamlit as st
+
+uploaded_file = st.file_uploader("Upload Image")
+
+if uploaded_file:
+    st.image(uploaded_file)
+</div>
+
+<p>
+The application contains:
+<ul>
+<li>Home Page</li>
+<li>Classification Page</li>
+<li>Detection Page</li>
+<li>Performance Analytics</li>
+<li>About Section</li>
+</ul>
+</p>
+</section>
+
+<section>
+<h2>7. Results</h2>
+<ul>
+<li>EfficientNet achieved highest classification accuracy</li>
+<li>YOLOv8 detected multiple objects successfully</li>
+<li>Real-time inference under 1 second</li>
+<li>Fully interactive Streamlit UI</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Conclusion</h2>
+<p>
+SmartVision AI successfully integrates multiple CNN models and YOLOv8
+into a unified application. The project demonstrates deep learning,
+model comparison, real-time detection, and deployment capabilities.
+This system can be extended for surveillance, smart retail,
+and automated monitoring applications.
+</p>
+</section>
+
+<footer>
+© 2026 SmartVision AI | End-to-End Deep Learning Project
+</footer>
+
+</body>
+</html>
